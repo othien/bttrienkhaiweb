@@ -1,0 +1,149 @@
+{
+  "info": {
+    "_postman_id": "a7b2c3d4-1111-4222-8333-444455556666",
+    "name": "Trung tam Dao tao Tin hoc API",
+    "description": "Bộ sưu tập Postman kiểm thử các API Backend của trung tâm đào tạo tin học (Node.js & Express).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Kiểm tra trạng thái Server",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/health",
+          "host": ["{{baseUrl}}"],
+          "path": ["health"]
+        }
+      }
+    },
+    {
+      "name": "2. Lấy thông tin trung tâm",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/center",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "center"]
+        }
+      }
+    },
+    {
+      "name": "3a. Danh sách tất cả khóa học",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/courses",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "courses"]
+        }
+      }
+    },
+    {
+      "name": "3b. Danh sách khóa học đang mở",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/courses?status=true",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "courses"],
+          "query": [
+            {
+              "key": "status",
+              "value": "true"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "4a. Xem chi tiết khóa học (tồn tại)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/courses/1",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "courses", "1"]
+        }
+      }
+    },
+    {
+      "name": "4b. Xem chi tiết khóa học (không tồn tại - 404)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/courses/999",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "courses", "999"]
+        }
+      }
+    },
+    {
+      "name": "5a. Tìm kiếm khóa học theo tên (React)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/courses/search?name=React",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "courses", "search"],
+          "query": [
+            {
+              "key": "name",
+              "value": "React"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "5b. Tìm kiếm khóa học chữ thường (react)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/courses/search?name=react",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "courses", "search"],
+          "query": [
+            {
+              "key": "name",
+              "value": "react"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "5c. Tìm kiếm khóa học (không tìm thấy - 404)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/courses/search?name=KhongTonTai",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "courses", "search"],
+          "query": [
+            {
+              "key": "name",
+              "value": "KhongTonTai"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
